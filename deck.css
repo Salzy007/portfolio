@@ -76,19 +76,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 .phones[data-mode="none"] { --x1: 0vw; --y1: 130svh; --h1: 60svh; --o1: 1; --x2: -24vw; --y2: 130svh; --h2: 56svh; --o2: 1; --x3: 24vw; --y3: 130svh; --h3: 56svh; --o3: 1; }
 .phones[data-mode="peek"] { --x1: 0vw; --y1: 41svh; --h1: 62svh; --o1: 1; --x2: -25vw; --y2: 47svh; --h2: 56svh; --o2: 1; --x3: 25vw; --y3: 47svh; --h3: 56svh; --o3: 1; }
 .phones[data-mode="hero"] { --x1: 0vw; --y1: 36svh; --h1: 60svh; --o1: 1; --x2: -23vw; --y2: 42svh; --h2: 54svh; --o2: 1; --x3: 23vw; --y3: 42svh; --h3: 54svh; --o3: 1; }
-.phones[data-mode="solo-l"] { --x1: -25vw; --y1: 0svh; --h1: 84svh; --o1: 1; --x2: -25vw; --y2: 0svh; --h2: 60svh; --o2: 0; --x3: -25vw; --y3: 0svh; --h3: 60svh; --o3: 0; }
-.phones[data-mode="solo-r"] { --x1: 25vw; --y1: 0svh; --h1: 84svh; --o1: 1; --x2: 25vw; --y2: 0svh; --h2: 60svh; --o2: 0; --x3: 25vw; --y3: 0svh; --h3: 60svh; --o3: 0; }
-.phones[data-mode="big-l"] { --x1: -20vw; --y1: 8svh; --h1: 118svh; --o1: 1; --x2: -20vw; --y2: 8svh; --h2: 60svh; --o2: 0; --x3: -20vw; --y3: 8svh; --h3: 60svh; --o3: 0; }
-.phones[data-mode="big-r"] { --x1: 20vw; --y1: 8svh; --h1: 118svh; --o1: 1; --x2: 20vw; --y2: 8svh; --h2: 60svh; --o2: 0; --x3: 20vw; --y3: 8svh; --h3: 60svh; --o3: 0; }
-.phones[data-mode="duo-r"] { --x1: 15vw; --y1: 5svh; --h1: 76svh; --o1: 1; --x2: 33vw; --y2: -5svh; --h2: 70svh; --o2: 1; --x3: 33vw; --y3: -5svh; --h3: 60svh; --o3: 0; }
-.phones[data-mode="duo-l"] { --x1: -15vw; --y1: 5svh; --h1: 76svh; --o1: 1; --x2: -33vw; --y2: -5svh; --h2: 70svh; --o2: 1; --x3: -33vw; --y3: -5svh; --h3: 60svh; --o3: 0; }
+.phones[data-mode="solo-l"] { --x1: -25vw; --y1: 0svh; --h1: 88svh; --o1: 1; --x2: -25vw; --y2: 0svh; --h2: 60svh; --o2: 0; --x3: -25vw; --y3: 0svh; --h3: 60svh; --o3: 0; }
+.phones[data-mode="solo-r"] { --x1: 25vw; --y1: 0svh; --h1: 88svh; --o1: 1; --x2: 25vw; --y2: 0svh; --h2: 60svh; --o2: 0; --x3: 25vw; --y3: 0svh; --h3: 60svh; --o3: 0; }
+.phones[data-mode="big-l"] { --x1: -19vw; --y1: 3svh; --h1: 92svh; --o1: 1; --x2: -19vw; --y2: 3svh; --h2: 60svh; --o2: 0; --x3: -19vw; --y3: 3svh; --h3: 60svh; --o3: 0; }
+.phones[data-mode="big-r"] { --x1: 19vw; --y1: 3svh; --h1: 92svh; --o1: 1; --x2: 19vw; --y2: 3svh; --h2: 60svh; --o2: 0; --x3: 19vw; --y3: 3svh; --h3: 60svh; --o3: 0; }
+.phones[data-mode="duo-r"] { --x1: 14vw; --y1: 4svh; --h1: 84svh; --o1: 1; --x2: 34vw; --y2: -2svh; --h2: 78svh; --o2: 1; --x3: 33vw; --y3: -5svh; --h3: 60svh; --o3: 0; }
+.phones[data-mode="duo-l"] { --x1: -14vw; --y1: 4svh; --h1: 84svh; --o1: 1; --x2: -34vw; --y2: -2svh; --h2: 78svh; --o2: 1; --x3: -33vw; --y3: -5svh; --h3: 60svh; --o3: 0; }
 
 /* текст рядом с телефонами */
 @media (min-width: 900px) {
   .sl[data-mode]:not([data-mode="none"]) { padding-left: 0; padding-right: 0; }
   .sl[data-mode]:not([data-mode="none"]) .sl__in { max-width: none; margin: 0; }
-  .sl[data-side="L"]:not([data-mode="none"]) .sl__in { padding-left: max(28px, 7vw); padding-right: 54vw; }
-  .sl[data-side="R"]:not([data-mode="none"]) .sl__in { padding-left: 54vw; padding-right: 72px; }
+  .sl[data-side="L"]:not([data-mode="none"]) .sl__in { padding-left: max(28px, 6vw); padding-right: 50vw; }
+  .sl[data-side="R"]:not([data-mode="none"]) .sl__in { padding-left: 50vw; padding-right: 48px; }
   .sl[data-mode="peek"] .sl__in { padding-right: 36vw; }
   .sl[data-mode="peek"] { align-items: flex-start; padding-top: 110px; }
   .sl[data-mode="hero"] { align-items: flex-start; padding-top: 84px; }
@@ -98,7 +98,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   .sl[data-mode="hero"] .list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; max-width: none; }
   .sl[data-mode="hero"] .big { font-size: clamp(40px, 6.4vw, 96px); }
   .sl[data-mode="hero"] h2 em { font-size: clamp(22px, 3vw, 44px); }
-  .sl[data-side="L"] .big, .sl[data-side="R"] .big { font-size: clamp(38px, 5.4vw, 88px); }
+  .sl[data-side="L"] .big, .sl[data-side="R"] .big { font-size: clamp(42px, 6.6vw, 112px); }
+  .sl[data-side="L"] h2 em, .sl[data-side="R"] h2 em { font-size: clamp(26px, 4vw, 64px); }
+  .sl[data-side="L"] .what, .sl[data-side="R"] .what { font-size: clamp(18px, 1.9vw, 26px); }
+  .sl[data-side="L"] .stat, .sl[data-side="R"] .stat { font-size: clamp(48px, 7.4vw, 124px); }
+  .sl[data-side="L"] .list, .sl[data-side="R"] .list { font-size: clamp(16px, 1.7vw, 22px); }
   .sl--title .big { font-size: clamp(40px, 8.4vw, 124px); }
 }
 
@@ -167,3 +171,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .phone, .phone img, .hud__bar span, .hud { transition: none; }
   .rv > i { transform: none; transition: none; }
 }
+
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
