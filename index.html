@@ -8,120 +8,120 @@
 <meta property="og:title" content="Telegram-боты и mini app для малого бизнеса">
 <meta property="og:description" content="Три рабочих проекта: предзаказ еды, бронь мест в клубе, магазин цветов.">
 <meta property="og:image" content="img/og.jpg">
-<link rel="stylesheet" href="portfolio.css?v=1">
+<link rel="stylesheet" href="portfolio.css?v=3">
 </head>
 <body>
 
-<header class="pf-top">
-  <a class="pf-top__name" href="#top">Боты и mini app</a>
-  <a class="pf-top__link" href="#contacts">Написать</a>
+<header class="hud" aria-label="Навигация по презентации">
+  <a class="hud__name" href="#s1">Боты и mini app</a>
+  <span class="hud__count" id="hudCount" aria-live="polite">1 / 9</span>
+  <div class="hud__bar"><span id="hudBar"></span></div>
 </header>
+<nav class="dots" id="dots" aria-label="Слайды"></nav>
 
-<main id="top">
+<main id="deck">
 
-  <section class="pf-hero">
-    <h1>Заказы и брони внутри Telegram. Без звонков и без очередей</h1>
-    <p class="pf-hero__lead">Делаю бота, mini app и админку для малого бизнеса. Клиент оформляет всё в два касания, владелец сам меняет цены и меню и сразу видит, что происходит.</p>
-    <div class="pf-hero__row">
-      <a class="pf-btn" href="#projects">Смотреть проекты</a>
-      <a class="pf-btn pf-btn--line" href="#contacts">Обсудить свой</a>
+  <section class="sl sl--title" id="s1" data-ink="#1c1b1a" data-name="Начало">
+    <div class="sl__in">
+      <h1>Заказы и брони внутри Telegram. Без звонков и без очередей</h1>
+      <p class="lead">Делаю бота, mini app и админку для малого бизнеса. Клиент оформляет всё в два касания, владелец сам меняет цены и меню и сразу видит, что происходит.</p>
+      <p class="hint">Листайте вниз, стрелками или свайпом</p>
     </div>
   </section>
 
-  <div id="projects"></div>
-
   <!-- KrokDaMetro -->
-  <section class="pf-case pf-case--krok" aria-labelledby="krok-t">
-    <div class="pf-case__inner">
-      <div class="pf-case__copy">
-        <p class="pf-case__tag">Предзаказ еды</p>
-        <h2 id="krok-t">KrokDaMetro</h2>
-        <p class="pf-case__what">Френч-доги у метро в Минске. Клиент заказывает заранее, получает номер и время готовности и забирает у окна без очереди.</p>
-        <ul class="pf-list">
-          <li>Время готовности считается по живой очереди точки</li>
-          <li>Владелец видит новый заказ сразу, клиент так же сразу видит смену статуса</li>
-          <li>Админка владельца: меню, цены, точки, заказы</li>
-          <li>Сайт бренда с картой и ожиданием по точкам</li>
-        </ul>
-        <a class="pf-btn pf-btn--case" href="https://t.me/KrokDaMetro_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
-      </div>
-      <div class="pf-shots" role="group" aria-label="Экраны KrokDaMetro">
-        <figure><img src="img/krok-menu.webp" width="750" height="1624" alt="Главный экран: точка у метро, оранжевый блок с френч-догом, меню" loading="lazy"><figcaption>Меню и выбор точки</figcaption></figure>
-        <figure><img src="img/krok-sheet.webp" width="750" height="1624" alt="Сборка френч-дога: размер, сосиска, соусы" loading="lazy"><figcaption>Сборка заказа</figcaption></figure>
-        <figure><img src="img/krok-number.webp" width="750" height="1624" alt="Номер заказа и время готовности" loading="lazy"><figcaption>Номер и время</figcaption></figure>
-      </div>
+  <section class="sl sl--krok" id="s2" data-ink="#f3eee6" data-name="KrokDaMetro">
+    <div class="sl__in">
+      <p class="tag">Предзаказ еды</p>
+      <h2>KrokDaMetro</h2>
+      <p class="what">Френч-доги у метро в Минске. Клиент заказывает заранее, получает номер и время готовности и забирает у окна без очереди.</p>
+      <ul class="list">
+        <li>Время готовности считается по живой очереди точки</li>
+        <li>Владелец видит новый заказ сразу, клиент так же сразу видит смену статуса</li>
+        <li>Админка владельца: меню, цены, точки, заказы</li>
+        <li>Сайт бренда с картой и ожиданием по точкам</li>
+      </ul>
+      <a class="btn" href="https://t.me/KrokDaMetro_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
+    </div>
+  </section>
+  <section class="sl sl--krok sl--shots" id="s3" data-ink="#f3eee6" data-name="KrokDaMetro, экраны">
+    <div class="shots" role="group" aria-label="Экраны KrokDaMetro">
+      <figure><img src="img/krok-menu.webp" width="750" height="1624" alt="Главный экран: точка у метро, оранжевый блок с френч-догом, меню" loading="lazy"><figcaption>Меню и выбор точки</figcaption></figure>
+      <figure><img src="img/krok-sheet.webp" width="750" height="1624" alt="Сборка френч-дога: размер, сосиска, соусы" loading="lazy"><figcaption>Сборка заказа</figcaption></figure>
+      <figure><img src="img/krok-number.webp" width="750" height="1624" alt="Номер заказа и время готовности" loading="lazy"><figcaption>Номер и время</figcaption></figure>
     </div>
   </section>
 
   <!-- CyberBounty -->
-  <section class="pf-case pf-case--cyber" aria-labelledby="cyber-t">
-    <div class="pf-case__inner">
-      <div class="pf-case__copy">
-        <p class="pf-case__tag">Бронь мест, демо</p>
-        <h2 id="cyber-t">CyberBounty</h2>
-        <p class="pf-case__what">Компьютерный клуб (вымышленный). Карта по зонам, выбор даты и времени, бронь одним нажатием и билет в чате.</p>
-        <ul class="pf-list">
-          <li>У каждой зоны своя раскладка мест: открытый зал, VIP, турнирная, лаунж</li>
-          <li>Брони не пересекаются, цену и время проверяет сервер</li>
-          <li>Клиент сам отменяет свою бронь</li>
-          <li>Админка: цены и список броней</li>
-        </ul>
-        <a class="pf-btn pf-btn--case" href="https://t.me/cyberbounty_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
-      </div>
-      <div class="pf-shots" role="group" aria-label="Экраны CyberBounty">
-        <figure><img src="img/cyber-map.webp" width="750" height="1624" alt="Карта открытого зала: двенадцать мест, все свободны" loading="lazy"><figcaption>Карта зала</figcaption></figure>
-        <figure><img src="img/cyber-vip.webp" width="750" height="1624" alt="VIP-зона: шесть кресел" loading="lazy"><figcaption>Своя раскладка у зоны</figcaption></figure>
-        <figure><img src="img/cyber-time.webp" width="750" height="1624" alt="Выбор даты и времени" loading="lazy"><figcaption>Дата и время</figcaption></figure>
-      </div>
+  <section class="sl sl--cyber" id="s4" data-ink="#eaf0ff" data-name="CyberBounty">
+    <div class="sl__in">
+      <p class="tag">Бронь мест, демо</p>
+      <h2>CyberBounty</h2>
+      <p class="what">Компьютерный клуб (вымышленный). Карта по зонам, выбор даты и времени, бронь одним нажатием и билет в чате.</p>
+      <ul class="list">
+        <li>У каждой зоны своя раскладка мест: открытый зал, VIP, турнирная, лаунж</li>
+        <li>Брони не пересекаются, цену и время проверяет сервер</li>
+        <li>Клиент сам отменяет свою бронь</li>
+        <li>Админка: цены и список броней</li>
+      </ul>
+      <a class="btn" href="https://t.me/cyberbounty_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
+    </div>
+  </section>
+  <section class="sl sl--cyber sl--shots" id="s5" data-ink="#eaf0ff" data-name="CyberBounty, экраны">
+    <div class="shots" role="group" aria-label="Экраны CyberBounty">
+      <figure><img src="img/cyber-map.webp" width="750" height="1624" alt="Карта открытого зала: двенадцать мест, все свободны" loading="lazy"><figcaption>Карта зала</figcaption></figure>
+      <figure><img src="img/cyber-vip.webp" width="750" height="1624" alt="VIP-зона: шесть кресел" loading="lazy"><figcaption>Своя раскладка у зоны</figcaption></figure>
+      <figure><img src="img/cyber-time.webp" width="750" height="1624" alt="Выбор даты и времени" loading="lazy"><figcaption>Дата и время</figcaption></figure>
     </div>
   </section>
 
   <!-- Мята и пион -->
-  <section class="pf-case pf-case--myata" aria-labelledby="myata-t">
-    <div class="pf-case__inner">
-      <div class="pf-case__copy">
-        <p class="pf-case__tag">Магазин цветов, демо</p>
-        <h2 id="myata-t">Мята и пион</h2>
-        <p class="pf-case__what">Цветочная мастерская (вымышленная). Каталог букетов, заявка в два касания, флорист получает её в Telegram.</p>
-        <ul class="pf-list">
-          <li>Каталог с поводами и фильтрами, карточка букета</li>
-          <li>Номер для связи отправляется одной кнопкой, набирать ничего не нужно</li>
-          <li>Админка: цены, фото, описания, порядок и видимость букетов, заказы</li>
-          <li>Сайт-каталог берёт данные из той же базы</li>
-        </ul>
-        <a class="pf-btn pf-btn--case" href="https://t.me/myata_pion_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
-      </div>
-      <div class="pf-shots" role="group" aria-label="Экраны Мята и пион">
-        <figure><img src="img/myata-catalog.webp" width="750" height="1624" alt="Каталог букетов в две колонки" loading="lazy"><figcaption>Каталог</figcaption></figure>
-        <figure><img src="img/myata-sheet.webp" width="750" height="1624" alt="Карточка букета: фото, цена, повод" loading="lazy"><figcaption>Карточка букета</figcaption></figure>
-        <figure><img src="img/myata-cart.webp" width="750" height="1624" alt="Заявка: доставка или самовывоз, номер для связи" loading="lazy"><figcaption>Заявка</figcaption></figure>
-      </div>
+  <section class="sl sl--myata" id="s6" data-ink="#2b1f22" data-name="Мята и пион">
+    <div class="sl__in">
+      <p class="tag">Магазин цветов, демо</p>
+      <h2>Мята и пион</h2>
+      <p class="what">Цветочная мастерская (вымышленная). Каталог букетов, заявка в два касания, флорист получает её в Telegram.</p>
+      <ul class="list">
+        <li>Каталог с поводами и фильтрами, карточка букета</li>
+        <li>Номер для связи отправляется одной кнопкой, набирать ничего не нужно</li>
+        <li>Админка: цены, фото, описания, порядок и видимость букетов, заказы</li>
+        <li>Сайт-каталог берёт данные из той же базы</li>
+      </ul>
+      <a class="btn" href="https://t.me/myata_pion_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
+    </div>
+  </section>
+  <section class="sl sl--myata sl--shots" id="s7" data-ink="#2b1f22" data-name="Мята и пион, экраны">
+    <div class="shots" role="group" aria-label="Экраны Мята и пион">
+      <figure><img src="img/myata-catalog.webp" width="750" height="1624" alt="Каталог букетов в две колонки" loading="lazy"><figcaption>Каталог</figcaption></figure>
+      <figure><img src="img/myata-sheet.webp" width="750" height="1624" alt="Карточка букета: фото, цена, повод" loading="lazy"><figcaption>Карточка букета</figcaption></figure>
+      <figure><img src="img/myata-cart.webp" width="750" height="1624" alt="Заявка: доставка или самовывоз, номер для связи" loading="lazy"><figcaption>Заявка</figcaption></figure>
     </div>
   </section>
 
-  <section class="pf-how" aria-labelledby="how-t">
-    <h2 id="how-t">Что входит в любой проект</h2>
-    <ul class="pf-how__list">
-      <li><b>Правила на сервере.</b> Цены, время и доступность считает сервер, подмена в приложении ничего не меняет.</li>
-      <li><b>Всё обновляется само.</b> Изменили цену в админке, у клиента она поменялась без перезагрузки.</li>
-      <li><b>Сначала телефон.</b> Проверяю на экранах 320 и 375, потом на компьютере. Всё одинаково.</li>
-      <li><b>Данные клиента у клиента.</b> Заказы привязаны к аккаунту Telegram, выход и вход ничего не стирают.</li>
-      <li><b>Автотесты.</b> Правила цен, времени и отмены закрыты тестами, чтобы правка не ломала прежнее.</li>
-    </ul>
+  <section class="sl sl--how" id="s8" data-ink="#1c1b1a" data-name="Что входит">
+    <div class="sl__in">
+      <h2>Что входит в любой проект</h2>
+      <ul class="how">
+        <li><b>Правила на сервере.</b> Цены, время и доступность считает сервер, подмена в приложении ничего не меняет.</li>
+        <li><b>Всё обновляется само.</b> Изменили цену в админке, у клиента она поменялась без перезагрузки.</li>
+        <li><b>Сначала телефон.</b> Проверяю на экранах 320 и 375, потом на компьютере. Всё одинаково.</li>
+        <li><b>Данные клиента у клиента.</b> Заказы привязаны к аккаунту Telegram, выход и вход ничего не стирают.</li>
+        <li><b>Автотесты.</b> Правила цен, времени и отмены закрыты тестами, чтобы правка не ломала прежнее.</li>
+      </ul>
+    </div>
   </section>
 
-  <section class="pf-contact" id="contacts" aria-labelledby="contact-t">
-    <h2 id="contact-t">Нужен такой же бот?</h2>
-    <p>Напишите, что продаёте и как сейчас принимаете заказы. Отвечу, что можно упростить, сколько это займёт и во сколько обойдётся.</p>
-    <a class="pf-btn pf-btn--big" href="https://t.me/Salzy07" target="_blank" rel="noopener">Написать в Telegram</a>
-    <p class="pf-note">Демо-боты запускаются по запросу. Если бот не отвечает, напишите, включу.</p>
+  <section class="sl sl--contact" id="s9" data-ink="#1c1b1a" data-name="Контакты">
+    <div class="sl__in">
+      <h2>Нужен такой же бот?</h2>
+      <p class="lead">Напишите, что продаёте и как сейчас принимаете заказы. Отвечу, что можно упростить, сколько это займёт и во сколько обойдётся.</p>
+      <a class="btn btn--big" href="https://t.me/Salzy07" target="_blank" rel="noopener">Написать в Telegram</a>
+      <p class="note">Демо-боты запускаются по запросу. Если бот не отвечает, напишите, включу.</p>
+    </div>
   </section>
 
 </main>
 
-<footer class="pf-foot">
-  <p>Telegram-боты и mini app</p>
-</footer>
-
+<script src="deck.js?v=3"></script>
 </body>
 </html>
