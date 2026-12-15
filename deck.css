@@ -115,7 +115,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .dots button { width: 11px; height: 11px; padding: 0; border-radius: 50%; border: 1.5px solid var(--hud); background: transparent; cursor: pointer; }
 .dots button[aria-current="true"] { background: var(--hud); }
 .dots button:focus-visible { outline: 2px solid var(--hud); outline-offset: 3px; }
-@media (min-width: 900px) { .dots { display: flex; } }
+/* точки убраны по просьбе владельца: листание стрелками, колесом, свайпом */
 
 /* ===== телефон ===== */
 @media (max-width: 899px) {
