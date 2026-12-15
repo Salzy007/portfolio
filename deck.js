@@ -77,37 +77,51 @@
     });
   }
 
-  function hudInk() { root.style.setProperty('--hud', slides[Math.max(cur, 0)].getAttribute('data-ink') || '#1c1b1a'); }
+  function hudInk() { var sl = slides[Math.max(cur, 0)]; root.style.setProperty('--hud', sl.getAttribute('data-ink') || '#1c1b1a'); root.style.setProperty('--hudinv', sl.getAttribute('data-bg') || '#f6f3ee'); }
 
-  // переход между проектами: семь шторок цвета нового проекта и его название
-  function flip(s, dir) {
-    if (reduce || !flipEl.animate) return;
-    var cs = getComputedStyle(s);
+  // переход между проектами: шторки закрывают экран, под ними слайд меняется, потом шторки уходят
+  var flipTimer = 0;
+  function flipNav(t, dir, jump) {
+    var cs = getComputedStyle(t);
     flipEl.style.setProperty('--fc', cs.getPropertyValue('--c-btn').trim() || '#1c1b1a');
     flipEl.style.setProperty('--ft', cs.getPropertyValue('--c-btn-ink').trim() || '#f6f3ee');
-    flipT.textContent = s.getAttribute('data-gname') || '';
+    flipT.textContent = t.getAttribute('data-gname') || '';
+    flipEl.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+    flipT.getAnimations().forEach(function (a) { a.cancel(); });
     flipEl.classList.add('on');
     flipping = true;
-    var n = flipS.length, D = 1500, ease = 'cubic-bezier(.7, 0, .2, 1)', last = null;
+    t.classList.add('late');
+    var n = flipS.length, sgn = dir > 0 ? 1 : -1, ease = 'cubic-bezier(.7, 0, .2, 1)', lastIn = null;
     flipS.forEach(function (el, k) {
       var d = Math.abs(k - (n - 1) / 2) * 55;
-      last = el.animate([
-        { transform: 'translateY(' + (dir > 0 ? 101 : -101) + '%)' },
-        { transform: 'translateY(0)', offset: .4 },
-        { transform: 'translateY(0)', offset: .62 },
-        { transform: 'translateY(' + (dir > 0 ? -101 : 101) + '%)' }
-      ], { duration: D, delay: d, easing: ease });
+      lastIn = el.animate([{ transform: 'translateY(' + (101 * sgn) + '%)' }, { transform: 'translateY(0)' }],
+        { duration: 520, delay: d, easing: ease, fill: 'forwards' });
     });
-    var t = flipT.animate([
-      { transform: 'translateY(' + (dir > 0 ? 115 : -115) + '%)' },
-      { transform: 'translateY(115%)', offset: .3 },
-      { transform: 'translateY(0)', offset: .5 },
-      { transform: 'translateY(0)', offset: .64 },
-      { transform: 'translateY(' + (dir > 0 ? -115 : 115) + '%)' }
-    ], { duration: D, delay: 120, easing: 'cubic-bezier(.16, 1, .3, 1)' });
-    t.onfinish = function () {};
-    last.onfinish = function () { flipEl.classList.remove('on'); flipping = false; };
-    setTimeout(function () { flipEl.classList.remove('on'); flipping = false; }, D + 400);
+    flipT.animate([{ transform: 'translateY(' + (115 * sgn) + '%)' }, { transform: 'translateY(0)' }],
+      { duration: 520, delay: 160, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
+    clearTimeout(flipTimer);
+    flipTimer = setTimeout(function () { flipping = false; flipEl.classList.remove('on'); t.classList.remove('late'); pending = null; }, 3600);
+    lastIn.onfinish = function () {
+      jump();                                            // экран закрыт: меняем слайд мгновенно
+      setTimeout(function () {
+        var last = null;
+        flipS.forEach(function (el, k) {
+          var d = Math.abs(k - (n - 1) / 2) * 45;
+          last = el.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(' + (-101 * sgn) + '%)' }],
+            { duration: 560, delay: d, easing: ease, fill: 'forwards' });
+        });
+        flipT.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(' + (-115 * sgn) + '%)', opacity: 0 }],
+          { duration: 420, easing: 'cubic-bezier(.7, 0, .2, 1)', fill: 'forwards' });
+        last.onfinish = function () {
+          clearTimeout(flipTimer);
+          flipEl.classList.remove('on');
+          flipEl.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+          flipT.getAnimations().forEach(function (a) { a.cancel(); });
+          flipping = false; pending = null;
+          setTimeout(function () { t.classList.remove('late'); }, 300);
+        };
+      }, 240);
+    };
   }
 
   function show(i) {
@@ -116,11 +130,6 @@
     cur = i;
     var s = slides[i];
     var grp = s.getAttribute('data-grp');
-    if (introDone && !openCaseEl && curGrp !== null && grp !== curGrp && !flipping) {
-      flip(s, i > prev ? 1 : -1);
-      s.classList.add('late');
-      setTimeout(function () { s.classList.remove('late'); }, 2400);
-    }
     curGrp = grp;
     if (!openCaseEl) hudInk();
     count.textContent = (i + 1) + ' / ' + slides.length;
@@ -135,10 +144,19 @@
   var pending = null, pendingTimer = 0;
   function go(i, instant) {
     i = Math.max(0, Math.min(slides.length - 1, i));
+    if (flipping || openCaseEl || !introDone) return;
+    var base = pending === null ? Math.max(cur, 0) : pending;
+    if (i === base && pending === null && i === cur) return;
+    var t = slides[i];
+    if (!reduce && !instant && t.getAttribute('data-grp') !== slides[base].getAttribute('data-grp')) {
+      pending = i;
+      flipNav(t, i > base ? 1 : -1, function () { t.scrollIntoView({ behavior: 'auto', block: 'start' }); });
+      return;
+    }
     pending = i;
     clearTimeout(pendingTimer);
     pendingTimer = setTimeout(function () { pending = null; }, 900);
-    slides[i].scrollIntoView({ behavior: (reduce || instant) ? 'auto' : 'smooth', block: 'start' });
+    t.scrollIntoView({ behavior: (reduce || instant) ? 'auto' : 'smooth', block: 'start' });
   }
 
   var io = new IntersectionObserver(function (entries) {
@@ -163,10 +181,20 @@
 
   // ===== страницы проектов =====
   var caseIO = null;
+  var tabsT = document.getElementById('tabsT');
+  function moveThumb() {
+    var a = tabs.querySelector('a[aria-current="true"]');
+    if (!a || !tabsT) return;
+    tabsT.style.width = a.offsetWidth + 'px';
+    tabsT.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  }
+  window.addEventListener('resize', moveThumb);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
   function setTab(name) {
     Array.prototype.forEach.call(tabs.querySelectorAll('a'), function (a) {
       if (a.getAttribute('data-tab') === name) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
+    moveThumb();
   }
   function closeCase() {
     if (!openCaseEl) return;
@@ -191,6 +219,7 @@
     document.body.classList.add('case-open');
     root.classList.add('lock');
     root.style.setProperty('--hud', getComputedStyle(el).getPropertyValue('--c-ink').trim());
+    root.style.setProperty('--hudinv', getComputedStyle(el).getPropertyValue('--cbg').trim());
     root.style.setProperty('--hudbg', getComputedStyle(el).getPropertyValue('--cbg').trim());
     if (caseIO) caseIO.disconnect();
     caseIO = new IntersectionObserver(function (entries) {
@@ -238,6 +267,43 @@
     else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
   });
   document.addEventListener('touchstart', function () {}, { passive: true });   // :active на iPhone
+
+  // листание целиком под нашим контролем: колесо, тачпад, свайп
+  var wheelLocked = false, wheelTimer = 0, stepAt = 0;
+  window.addEventListener('wheel', function (e) {
+    if (openCaseEl || (e.target.closest && e.target.closest('.tabs'))) return;
+    e.preventDefault();
+    if (!introDone) return;
+    var now = Date.now();
+    if (wheelLocked) { clearTimeout(wheelTimer); wheelTimer = setTimeout(function () { wheelLocked = false; }, Math.max(stepAt + 650 - now, 170)); return; }
+    if (Math.abs(e.deltaY) < 6) return;
+    wheelLocked = true; stepAt = now;
+    wheelTimer = setTimeout(function () { wheelLocked = false; }, 700);
+    go((pending === null ? cur : pending) + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+  var tx = 0, ty = 0, tTrack = false;
+  document.addEventListener('touchstart', function (e) {
+    tTrack = !openCaseEl && !(e.target.closest && e.target.closest('.tabs, .hud__menu, .btn'));
+    if (tTrack) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (!tTrack || !introDone) return;
+    tTrack = false;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.2) go((pending === null ? cur : pending) + (dy < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // эффект нажатия: круг расходится от точки касания
+  document.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest ? e.target.closest('.btn, .tabs a, .hud__menu') : null;
+    if (!el) return;
+    var r = el.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2;
+    var sp = document.createElement('span');
+    sp.className = 'ripple';
+    sp.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (e.clientX - r.left - size / 2) + 'px;top:' + (e.clientY - r.top - size / 2) + 'px';
+    el.appendChild(sp);
+    setTimeout(function () { sp.remove(); }, 700);
+  }, { passive: true });
 
   // ===== интро =====
   var intro = document.getElementById('intro');
