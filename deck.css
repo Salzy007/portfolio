@@ -371,3 +371,11 @@ html { scroll-snap-type: none; overflow: hidden; overscroll-behavior: none; }
 .btn:active, .btn:hover:active { transform: scale(.95); transition-duration: .12s; }
 .tabs a:active, .hud__menu:active { transform: scale(.94); }
 .tabs a, .hud__menu { transition-property: color, opacity, transform; }
+
+/* ===== v8: без масштаба и сдвига, без выделения и копирования ===== */
+html, body { overflow-x: hidden; max-width: 100%; overscroll-behavior: none; touch-action: none; }
+.case { touch-action: pan-y; }
+* { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+img { -webkit-user-drag: none; user-drag: none; }
+::selection { background: transparent; }
+.flip { z-index: 110; }

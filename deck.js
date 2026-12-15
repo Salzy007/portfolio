@@ -305,6 +305,19 @@
     setTimeout(function () { sp.remove(); }, 700);
   }, { passive: true });
 
+  // ===== сайт не двигается и не масштабируется, текст и картинки не копируются =====
+  ['gesturestart', 'gesturechange', 'gestureend', 'selectstart', 'copy', 'cut', 'dragstart'].forEach(function (n) {
+    document.addEventListener(n, function (e) { e.preventDefault(); });
+  });
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  window.addEventListener('wheel', function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0' || e.key === 'c' || e.key === 'x' || e.key === 'a' || e.key === 's' || e.key === 'u')) e.preventDefault();
+  });
+  document.addEventListener('touchmove', function (e) { if (e.touches.length > 1 || !openCaseEl) e.preventDefault(); }, { passive: false });
+  window.addEventListener('scroll', function () { if (window.scrollX) window.scrollTo(0, window.scrollY); }, { passive: true });
+  Array.prototype.forEach.call(document.images, function (im) { im.setAttribute('draggable', 'false'); });
+
   // ===== интро =====
   var intro = document.getElementById('intro');
   var introN = document.getElementById('introN');
@@ -334,8 +347,8 @@
       introBar.style.width = v + '%';
       if (p >= 1 && ready && !finished) {
         finished = true;
-        intro.classList.add('out');
-        setTimeout(endIntro, 450);
+        // после интро: тот же переход шторками с названием «Начало»
+        flipNav(slides[0], 1, function () { if (intro) { intro.remove(); intro = null; } endIntro(); });
         return;
       }
       if (!finished) requestAnimationFrame(tick);
