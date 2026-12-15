@@ -65,7 +65,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .phones { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
 .phone { position: absolute; top: 50%; left: 50%; height: var(--h); aspect-ratio: 375 / 812; border-radius: 28px; border: 6px solid #0c0c0c; background: #0c0c0c; overflow: hidden; opacity: var(--o);
   transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
-  transition: transform .95s var(--ease), height .95s var(--ease), opacity .6s ease; will-change: transform; }
+  transition: transform .95s var(--ease), height .95s var(--ease), opacity .6s ease; }
 .p1 { z-index: 3; --x: var(--x1); --y: var(--y1); --h: var(--h1); --o: var(--o1); }
 .p2 { z-index: 2; --x: var(--x2); --y: var(--y2); --h: var(--h2); --o: var(--o2); }
 .p3 { z-index: 2; --x: var(--x3); --y: var(--y3); --h: var(--h3); --o: var(--o3); }
@@ -383,3 +383,5 @@ img { -webkit-user-drag: none; user-drag: none; }
 
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+.phone img { image-rendering: auto; transform: translateZ(0); backface-visibility: hidden; }
