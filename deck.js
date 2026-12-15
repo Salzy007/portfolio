@@ -9,7 +9,9 @@
   var wash = document.getElementById('wash');
   var tabs = document.getElementById('tabs');
   var menuBtn = document.getElementById('menuBtn');
-  var cur = -1;
+  var cur = -1, curGrp = null, flipping = false;
+  var flipEl = document.getElementById('flip'), flipT = document.getElementById('flipT');
+  var flipS = Array.prototype.slice.call(flipEl.querySelectorAll('.flip__s'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var introDone = false;
   var openCaseEl = null;
@@ -77,10 +79,49 @@
 
   function hudInk() { root.style.setProperty('--hud', slides[Math.max(cur, 0)].getAttribute('data-ink') || '#1c1b1a'); }
 
+  // переход между проектами: семь шторок цвета нового проекта и его название
+  function flip(s, dir) {
+    if (reduce || !flipEl.animate) return;
+    var cs = getComputedStyle(s);
+    flipEl.style.setProperty('--fc', cs.getPropertyValue('--c-btn').trim() || '#1c1b1a');
+    flipEl.style.setProperty('--ft', cs.getPropertyValue('--c-btn-ink').trim() || '#f6f3ee');
+    flipT.textContent = s.getAttribute('data-gname') || '';
+    flipEl.classList.add('on');
+    flipping = true;
+    var n = flipS.length, D = 1500, ease = 'cubic-bezier(.7, 0, .2, 1)', last = null;
+    flipS.forEach(function (el, k) {
+      var d = Math.abs(k - (n - 1) / 2) * 55;
+      last = el.animate([
+        { transform: 'translateY(' + (dir > 0 ? 101 : -101) + '%)' },
+        { transform: 'translateY(0)', offset: .4 },
+        { transform: 'translateY(0)', offset: .62 },
+        { transform: 'translateY(' + (dir > 0 ? -101 : 101) + '%)' }
+      ], { duration: D, delay: d, easing: ease });
+    });
+    var t = flipT.animate([
+      { transform: 'translateY(' + (dir > 0 ? 115 : -115) + '%)' },
+      { transform: 'translateY(115%)', offset: .3 },
+      { transform: 'translateY(0)', offset: .5 },
+      { transform: 'translateY(0)', offset: .64 },
+      { transform: 'translateY(' + (dir > 0 ? -115 : 115) + '%)' }
+    ], { duration: D, delay: 120, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    t.onfinish = function () {};
+    last.onfinish = function () { flipEl.classList.remove('on'); flipping = false; };
+    setTimeout(function () { flipEl.classList.remove('on'); flipping = false; }, D + 400);
+  }
+
   function show(i) {
     if (i === cur) return;
+    var prev = cur;
     cur = i;
     var s = slides[i];
+    var grp = s.getAttribute('data-grp');
+    if (introDone && !openCaseEl && curGrp !== null && grp !== curGrp && !flipping) {
+      flip(s, i > prev ? 1 : -1);
+      s.classList.add('late');
+      setTimeout(function () { s.classList.remove('late'); }, 2400);
+    }
+    curGrp = grp;
     if (!openCaseEl) hudInk();
     count.textContent = (i + 1) + ' / ' + slides.length;
     bar.style.width = ((i + 1) / slides.length * 100) + '%';
@@ -105,6 +146,20 @@
   }, { threshold: 0.5 });
   slides.forEach(function (s) { io.observe(s); });
   show(0);
+
+  // нажатие на телефон: он становится по центру
+  var phoneEls = ['p1', 'p2', 'p3'].map(function (id) { return document.getElementById(id); });
+  phoneEls.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var mode = phones.getAttribute('data-mode');
+      if (mode !== 'peek' && mode !== 'hero' && mode !== 'foot') return;
+      var slot = p.getAttribute('data-slot');
+      if (slot === 'c') return;
+      var center = phoneEls.filter(function (x) { return x.getAttribute('data-slot') === 'c'; })[0];
+      center.setAttribute('data-slot', slot);
+      p.setAttribute('data-slot', 'c');
+    });
+  });
 
   // ===== страницы проектов =====
   var caseIO = null;
