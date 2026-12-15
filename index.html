@@ -8,9 +8,11 @@
 <meta property="og:title" content="Telegram-боты и mini app для малого бизнеса">
 <meta property="og:description" content="Три рабочих проекта: предзаказ еды, бронь мест в клубе, магазин цветов.">
 <meta property="og:image" content="img/og.jpg">
-<link rel="stylesheet" href="portfolio.css?v=6">
+<link rel="stylesheet" href="deck.css?v=1">
 </head>
 <body>
+
+<div class="wash" id="wash" aria-hidden="true"></div>
 
 <header class="hud" aria-label="Навигация по презентации">
   <a class="hud__name" href="#s1">Боты и mini app</a>
@@ -19,96 +21,135 @@
 </header>
 <nav class="dots" id="dots" aria-label="Слайды"></nav>
 
-<div class="phone" id="phone" data-pos="none" aria-hidden="false">
-    <img data-shot="krok-menu" src="img/krok-menu.webp" width="750" height="1624" alt="Главный экран: точка у метро, оранжевый блок с френч-догом, меню" decoding="async">
-    <img data-shot="krok-sheet" src="img/krok-sheet.webp" width="750" height="1624" alt="Сборка френч-дога: размер, сосиска, соусы" decoding="async">
-    <img data-shot="krok-number" src="img/krok-number.webp" width="750" height="1624" alt="Номер заказа и время готовности" decoding="async">
-    <img data-shot="cyber-map" src="img/cyber-map.webp" width="750" height="1624" alt="Карта открытого зала: двенадцать мест" decoding="async">
-    <img data-shot="cyber-vip" src="img/cyber-vip.webp" width="750" height="1624" alt="VIP-зона: шесть кресел" decoding="async">
-    <img data-shot="cyber-time" src="img/cyber-time.webp" width="750" height="1624" alt="Выбор даты и времени" decoding="async">
-    <img data-shot="myata-catalog" src="img/myata-catalog.webp" width="750" height="1624" alt="Каталог букетов в две колонки" decoding="async">
-    <img data-shot="myata-sheet" src="img/myata-sheet.webp" width="750" height="1624" alt="Карточка букета: фото, цена, повод" decoding="async">
-    <img data-shot="myata-cart" src="img/myata-cart.webp" width="750" height="1624" alt="Заявка: доставка или самовывоз, номер для связи" decoding="async">
+<div class="phones" id="phones" data-mode="peek" aria-hidden="true">
+  <div class="phone p1" id="p1">
+    <img data-shot="krok-menu" src="img/krok-menu.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="krok-sheet" src="img/krok-sheet.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="krok-number" src="img/krok-number.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="cyber-map" src="img/cyber-map.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="cyber-vip" src="img/cyber-vip.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="cyber-time" src="img/cyber-time.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="myata-catalog" src="img/myata-catalog.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="myata-sheet" src="img/myata-sheet.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="myata-cart" src="img/myata-cart.webp" width="750" height="1624" alt="" decoding="async">
+  </div>
+  <div class="phone p2" id="p2">
+    <img data-shot="krok-menu" src="img/krok-menu.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="krok-sheet" src="img/krok-sheet.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="krok-number" src="img/krok-number.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="cyber-map" src="img/cyber-map.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="cyber-vip" src="img/cyber-vip.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="cyber-time" src="img/cyber-time.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="myata-catalog" src="img/myata-catalog.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="myata-sheet" src="img/myata-sheet.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="myata-cart" src="img/myata-cart.webp" width="750" height="1624" alt="" decoding="async">
+  </div>
+  <div class="phone p3" id="p3">
+    <img data-shot="krok-menu" src="img/krok-menu.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="krok-sheet" src="img/krok-sheet.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="krok-number" src="img/krok-number.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="cyber-map" src="img/cyber-map.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="cyber-vip" src="img/cyber-vip.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="cyber-time" src="img/cyber-time.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="myata-catalog" src="img/myata-catalog.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="myata-sheet" src="img/myata-sheet.webp" width="750" height="1624" alt="" decoding="async">
+    <img data-shot="myata-cart" src="img/myata-cart.webp" width="750" height="1624" alt="" decoding="async">
+  </div>
 </div>
 
 <main id="deck">
 
-  <section class="sl sl--title" id="s1" data-ink="#1c1b1a" data-name="Начало" data-pos="none" data-shot="">
+  <section class="sl sl--title" id="s1" data-bg="#f6f3ee" data-ink="#1c1b1a" data-name="Начало" data-mode="peek" data-side="L" data-p1="krok-menu" data-p2="cyber-map" data-p3="myata-catalog">
     <div class="sl__in">
-      <h1><span class="big">Заказы и брони</span><em>внутри Telegram</em></h1>
+      <h1><span class="big rv"><i>Заказы и брони</i></span><em class="rv"><i>внутри Telegram</i></em></h1>
       <p class="lead">Делаю бота, mini app и админку для малого бизнеса. Клиент оформляет всё в два касания, владелец сам меняет цены и меню и сразу видит, что происходит. Без звонков и без очередей.</p>
       <p class="hint">Листайте вниз, стрелками или свайпом</p>
     </div>
   </section>
-  <section class="sl sl--krok" id="s2" data-ink="#f3eee6" data-name="KrokDaMetro" data-pos="r" data-shot="krok-menu">
+  <section class="sl sl--krok" id="s2" data-bg="#211d1b" data-ink="#f3eee6" data-name="KrokDaMetro" data-mode="hero" data-side="C" data-p1="krok-menu" data-p2="krok-sheet" data-p3="krok-number">
     <div class="sl__in">
       <p class="tag">Предзаказ еды, Минск</p>
-      <h2><span class="big">KrokDaMetro</span><em>без очереди</em></h2>
-      <p class="what">Френч-доги у метро. Клиент заказывает заранее, получает номер и время готовности и забирает у окна.</p>
+      <h2><span class="big rv"><i>KrokDaMetro</i></span><em class="rv"><i>без очереди</i></em></h2>
+      <p class="what">Френч-доги у метро. Заказываешь заранее, получаешь номер и время готовности, забираешь у окна.</p>
       <a class="btn" href="https://t.me/KrokDaMetro_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
     </div>
   </section>
-  <section class="sl sl--krok" id="s3" data-ink="#f3eee6" data-name="KrokDaMetro, сборка" data-pos="l" data-shot="krok-sheet">
+  <section class="sl sl--krok" id="s3" data-bg="#211d1b" data-ink="#f3eee6" data-name="KrokDaMetro, сборка" data-mode="solo-l" data-side="R" data-p1="krok-sheet">
     <div class="sl__in">
-      <h2><span class="big">Сборка</span><em>заказа</em></h2>
-      <p class="stat">3.09 BYN</p>
+      <h2><span class="big rv"><i>Сборка</i></span><em class="rv"><i>заказа</i></em></h2>
+      <p class="stat" data-to="3.09" data-dec="2" data-pre="" data-suf=" BYN">3.09 BYN</p>
       <p class="statl">стандартный френч-дог</p>
       <p class="what">Размер, сосиска, соусы. Цену считает сервер, подменить её в приложении нельзя.</p>
     </div>
   </section>
-  <section class="sl sl--krok" id="s4" data-ink="#f3eee6" data-name="KrokDaMetro, номер" data-pos="r" data-shot="krok-number">
+  <section class="sl sl--krok" id="s4" data-bg="#211d1b" data-ink="#f3eee6" data-name="KrokDaMetro, номер" data-mode="big-r" data-side="L" data-p1="krok-number">
     <div class="sl__in">
-      <h2><span class="big">Номер</span><em>и время</em></h2>
-      <p class="stat">~13 мин</p>
-      <p class="statl">пример: время считается по живой очереди точки</p>
-      <p class="what">Подойди к окну, назови номер, плати на месте. Владелец видит заказ сразу, клиент сразу видит смену статуса. У владельца админка: меню, цены, точки, заказы.</p>
+      <h2><span class="big rv"><i>Номер</i></span><em class="rv"><i>и время</i></em></h2>
+      <p class="stat" data-to="13" data-dec="0" data-pre="~" data-suf=" мин">~13 мин</p>
+      <p class="statl">пример: считается по живой очереди точки</p>
+      <p class="what">Подойди к окну, назови номер, плати на месте.</p>
+      <ul class="list">
+        <li>Владелец видит заказ сразу, клиент так же сразу видит смену статуса</li>
+        <li>Админка: меню, цены, точки, заказы</li>
+        <li>Сайт бренда с картой и ожиданием по точкам</li>
+      </ul>
     </div>
   </section>
-  <section class="sl sl--cyber" id="s5" data-ink="#eaf0ff" data-name="CyberBounty" data-pos="l" data-shot="cyber-map">
+  <section class="sl sl--cyber" id="s5" data-bg="#090d1c" data-ink="#eaf0ff" data-name="CyberBounty" data-mode="big-l" data-side="R" data-p1="cyber-map">
     <div class="sl__in">
       <p class="tag">Бронь мест, демо</p>
-      <h2><span class="big">CyberBounty</span><em>бронь в одно касание</em></h2>
+      <h2><span class="big rv"><i>CyberBounty</i></span><em class="rv"><i>бронь в одно касание</i></em></h2>
       <p class="what">Компьютерный клуб (вымышленный). Карта зала, выбор даты и времени, билет в чате.</p>
       <a class="btn" href="https://t.me/cyberbounty_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
     </div>
   </section>
-  <section class="sl sl--cyber" id="s6" data-ink="#eaf0ff" data-name="CyberBounty, зоны" data-pos="r" data-shot="cyber-vip">
+  <section class="sl sl--cyber" id="s6" data-bg="#090d1c" data-ink="#eaf0ff" data-name="CyberBounty, зоны" data-mode="duo-r" data-side="L" data-p1="cyber-vip" data-p2="cyber-time">
     <div class="sl__in">
-      <h2><span class="big">Зоны</span><em>со своей картой</em></h2>
-      <p class="stat">4 зоны</p>
+      <h2><span class="big rv"><i>Зоны</i></span><em class="rv"><i>со своей картой</i></em></h2>
+      <p class="stat" data-to="4" data-dec="0" data-pre="" data-suf=" зоны">4 зоны</p>
       <p class="statl">от открытого зала до VIP</p>
       <p class="what">Открытый зал, VIP, турнирная и лаунж. У каждой зоны своя раскладка мест и своя цена за час.</p>
     </div>
   </section>
-  <section class="sl sl--cyber" id="s7" data-ink="#eaf0ff" data-name="CyberBounty, время" data-pos="l" data-shot="cyber-time">
+  <section class="sl sl--cyber" id="s7" data-bg="#090d1c" data-ink="#eaf0ff" data-name="CyberBounty, время" data-mode="hero" data-side="C" data-p1="cyber-map" data-p2="cyber-vip" data-p3="cyber-time">
     <div class="sl__in">
-      <h2><span class="big">Время</span><em>без наложений</em></h2>
-      <p class="what">Брони не пересекаются, цену и время проверяет сервер. Клиент сам отменяет свою бронь, у владельца админка с ценами и списком броней.</p>
+      <h2><span class="big rv"><i>Время</i></span><em class="rv"><i>без наложений</i></em></h2>
+      <p class="what">Дата и время выбираются на карте. Цену и время проверяет сервер.</p>
+      <ul class="list">
+        <li>Брони не пересекаются</li>
+        <li>Клиент сам отменяет свою бронь</li>
+        <li>Админка: цены и список броней</li>
+      </ul>
     </div>
   </section>
-  <section class="sl sl--myata" id="s8" data-ink="#2b1f22" data-name="Мята и пион" data-pos="r" data-shot="myata-catalog">
+  <section class="sl sl--myata" id="s8" data-bg="#f1e3e3" data-ink="#2b1f22" data-name="Мята и пион" data-mode="solo-r" data-side="L" data-p1="myata-catalog">
     <div class="sl__in">
       <p class="tag">Магазин цветов, демо</p>
-      <h2><span class="big">Мята и пион</span><em>цветы в Telegram</em></h2>
+      <h2><span class="big rv"><i>Мята и пион</i></span><em class="rv"><i>цветы в Telegram</i></em></h2>
       <p class="what">Цветочная мастерская (вымышленная). Каталог букетов, заявка в два касания, флорист получает её в Telegram.</p>
       <a class="btn" href="https://t.me/myata_pion_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
     </div>
   </section>
-  <section class="sl sl--myata" id="s9" data-ink="#2b1f22" data-name="Мята и пион, карточка" data-pos="l" data-shot="myata-sheet">
+  <section class="sl sl--myata" id="s9" data-bg="#f1e3e3" data-ink="#2b1f22" data-name="Мята и пион, карточка" data-mode="duo-l" data-side="R" data-p1="myata-sheet" data-p2="myata-cart">
     <div class="sl__in">
-      <h2><span class="big">Карточка</span><em>букета</em></h2>
-      <p class="what">Фото, описание, цена и повод. Каталог с фильтрами по поводам.</p>
+      <h2><span class="big rv"><i>Карточка</i></span><em class="rv"><i>и заявка</i></em></h2>
+      <p class="what">Фото, описание, цена и повод. Доставка или самовывоз, номер для связи одной кнопкой, набирать ничего не нужно.</p>
     </div>
   </section>
-  <section class="sl sl--myata" id="s10" data-ink="#2b1f22" data-name="Мята и пион, заявка" data-pos="r" data-shot="myata-cart">
+  <section class="sl sl--myata" id="s10" data-bg="#f1e3e3" data-ink="#2b1f22" data-name="Мята и пион, админка" data-mode="big-r" data-side="L" data-p1="myata-cart">
     <div class="sl__in">
-      <h2><span class="big">Заявка</span><em>в два касания</em></h2>
-      <p class="what">Доставка или самовывоз, номер для связи одной кнопкой, набирать ничего не нужно. В админке цены, фото, порядок букетов и заказы, сайт-каталог берёт данные из той же базы.</p>
+      <h2><span class="big rv"><i>Заявка</i></span><em class="rv"><i>в два касания</i></em></h2>
+      <p class="what">Флорист получает заявку в Telegram и звонит сам.</p>
+      <ul class="list">
+        <li>Админка: цены, фото, описания, порядок и видимость букетов, заказы</li>
+        <li>Каталог с поводами и фильтрами</li>
+        <li>Сайт-каталог берёт данные из той же базы</li>
+      </ul>
     </div>
   </section>
-  <section class="sl sl--how" id="s11" data-ink="#1c1b1a" data-name="Что входит" data-pos="none" data-shot="">
+  <section class="sl sl--how" id="s11" data-bg="#f6f3ee" data-ink="#1c1b1a" data-name="Что входит" data-mode="none" data-side="L">
     <div class="sl__in">
-      <h2><span class="big">Что входит</span><em>в любой проект</em></h2>
+      <h2><span class="big rv"><i>Что входит</i></span><em class="rv"><i>в любой проект</i></em></h2>
       <ul class="how">
         <li><b>Правила на сервере.</b> Цены, время и доступность считает сервер, подмена в приложении ничего не меняет.</li>
         <li><b>Всё обновляется само.</b> Изменили цену в админке, у клиента она поменялась без перезагрузки.</li>
@@ -118,9 +159,9 @@
       </ul>
     </div>
   </section>
-  <section class="sl sl--contact" id="s12" data-ink="#1c1b1a" data-name="Контакты" data-pos="none" data-shot="">
+  <section class="sl sl--contact" id="s12" data-bg="#f6f3ee" data-ink="#1c1b1a" data-name="Контакты" data-mode="none" data-side="L">
     <div class="sl__in">
-      <h2><span class="big">Нужен</span><em>такой же бот?</em></h2>
+      <h2><span class="big rv"><i>Нужен</i></span><em class="rv"><i>такой же бот?</i></em></h2>
       <p class="lead">Напишите, что продаёте и как сейчас принимаете заказы. Отвечу, что можно упростить, сколько это займёт и во сколько обойдётся.</p>
       <a class="btn btn--big" href="https://t.me/Salzy07" target="_blank" rel="noopener">Написать в Telegram</a>
       <p class="note">Демо-боты запускаются по запросу. Если бот не отвечает, напишите, включу.</p>
@@ -129,6 +170,6 @@
 
 </main>
 
-<script src="deck.js?v=4"></script>
+<script src="deck.js?v=5"></script>
 </body>
 </html>
