@@ -396,6 +396,4 @@ kbd { display: inline-block; min-width: 1.7em; padding: .05em .4em; border: 1.5p
   .cur { display: flex; align-items: center; justify-content: center; position: fixed; left: 0; top: 0; z-index: 200; translate: -50% -50%; width: 30px; height: 30px; border: 1.5px solid var(--hud); border-radius: 50%; color: var(--hudinv); font: 600 13px/1 var(--font); pointer-events: none; opacity: 0; transition: width .35s var(--out), height .35s var(--out), opacity .3s, background-color .3s, border-color .3s; }
   .cur.on { opacity: 1; }
   .cur.big { width: 56px; height: 56px; background: color-mix(in srgb, var(--hud) 12%, transparent); }
-  .cur.tip { width: 92px; height: 92px; background: var(--hud); border-color: var(--hud); }
-  .phones[data-mode="peek"] .phone, .phones[data-mode="hero"] .phone, .phones[data-mode="foot"] .phone { cursor: none; }
 }

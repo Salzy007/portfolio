@@ -336,9 +336,7 @@
       var mode = phones.getAttribute('data-mode');
       var swappable = ph && ph.getAttribute('data-slot') !== 'c' && (mode === 'peek' || mode === 'hero' || mode === 'foot');
       var hot = t && t.closest('a, button, .btn, .tabs');
-      cur2.classList.toggle('big', !!hot && !swappable);
-      cur2.classList.toggle('tip', !!swappable);
-      cur2.textContent = swappable ? 'В центр' : '';
+      cur2.classList.toggle('big', !!hot);
       var b = t && t.closest('.btn');
       if (b) {
         var r = b.getBoundingClientRect();
