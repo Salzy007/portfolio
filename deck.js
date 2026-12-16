@@ -25,15 +25,34 @@
   }
   window.addEventListener('pageshow', function () { if (!openCaseEl && !introDone) window.scrollTo(0, 0); });
 
-  // ===== экраны в телефонах =====
-  var shotsOf = [1, 2, 3].map(function (n) {
-    var map = {};
-    Array.prototype.forEach.call(document.getElementById('p' + n).querySelectorAll('img'), function (im) { map[im.getAttribute('data-shot')] = im; });
-    return map;
+  // ===== экраны в телефонах: у каждого телефона две картинки, подменяем и плавно показываем =====
+  var VER = '?v=3';
+  var mobileMQ = window.matchMedia('(max-width: 899px)');
+  var shotState = [1, 2, 3].map(function (n) {
+    var im = document.getElementById('p' + n).querySelectorAll('img');
+    return { a: im[0], b: im[1], front: im[0], cur: null, token: 0 };
   });
+  var pendingShots = [];
   function setShot(n, id) {
-    var map = shotsOf[n];
-    Object.keys(map).forEach(function (k) { map[k].classList.toggle('on', k === id); });
+    var st = shotState[n];
+    if (st.cur === id) return;
+    st.cur = id;
+    var back = st.front === st.a ? st.b : st.a;
+    var my = ++st.token;
+    back.src = (mobileMQ.matches ? 'img/m/' : 'img/') + id + '.webp' + VER;
+    var done = function () {
+      if (my !== st.token) return;
+      back.classList.add('on');
+      st.front.classList.remove('on');
+      st.front = back;
+    };
+    var p = back.decode ? back.decode().then(done, done) : new Promise(function (r) { back.onload = function () { done(); r(); }; });
+    pendingShots.push(p);
+  }
+  function warmShots() {
+    ['krok-menu', 'krok-sheet', 'krok-number', 'cyber-map', 'cyber-vip', 'cyber-time', 'myata-catalog', 'myata-sheet', 'myata-cart'].forEach(function (id) {
+      var i = new Image(); i.src = (mobileMQ.matches ? 'img/m/' : 'img/') + id + '.webp' + VER;
+    });
   }
 
   // ===== фон: расходящийся круг =====
@@ -369,14 +388,14 @@
       runStats(slides[Math.max(cur, 0)]);
     }
     setTimeout(function () { if (intro) intro.remove(); }, 1100);
+    setTimeout(warmShots, 700);
   }
   function runIntro() {
     if (!intro) { introDone = true; return; }
     if (reduce) { endIntro(); return; }
     root.classList.add('lock');
-    var imgs = Array.prototype.slice.call(document.images).filter(function (im) { return im.closest('.phones'); });
     var ready = false, t0 = performance.now(), MIN = 1600, finished = false;
-    Promise.all(imgs.map(function (im) { return im.decode ? im.decode().catch(function () {}) : Promise.resolve(); })).then(function () { ready = true; });
+    Promise.all(pendingShots.slice()).then(function () { ready = true; }, function () { ready = true; });
     setTimeout(function () { ready = true; }, 4000);
     function tick(t) {
       var p = Math.min(1, (t - t0) / MIN);
