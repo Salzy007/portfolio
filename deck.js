@@ -320,7 +320,7 @@
 
   // курсор-кольцо с подсказкой над телефонами; магнитные кнопки; заголовок вкладки
   if (window.matchMedia('(pointer: fine)').matches) {
-    var cur2 = document.getElementById('cur'), curL = document.getElementById('curL');
+    var cur2 = document.getElementById('cur');
     var cx = -100, cy = -100, tx2 = -100, ty2 = -100, curRun = false;
     function curTick() {
       cx += (tx2 - cx) * 0.22; cy += (ty2 - cy) * 0.22;
@@ -336,10 +336,9 @@
       var mode = phones.getAttribute('data-mode');
       var swappable = ph && ph.getAttribute('data-slot') !== 'c' && (mode === 'peek' || mode === 'hero' || mode === 'foot');
       var hot = t && t.closest('a, button, .btn, .tabs');
-      cur2.classList.toggle('big', !!(hot || swappable));
-      curL.textContent = swappable ? 'В центр' : '';
-      curL.classList.toggle('on', !!swappable);
-      curL.style.left = e.clientX + 'px'; curL.style.top = e.clientY + 'px';
+      cur2.classList.toggle('big', !!hot && !swappable);
+      cur2.classList.toggle('tip', !!swappable);
+      cur2.textContent = swappable ? 'В центр' : '';
       var b = t && t.closest('.btn');
       if (b) {
         var r = b.getBoundingClientRect();
