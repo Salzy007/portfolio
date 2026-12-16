@@ -321,16 +321,16 @@
   // курсор-кольцо с подсказкой над телефонами; магнитные кнопки; заголовок вкладки
   if (window.matchMedia('(pointer: fine)').matches) {
     var cur2 = document.getElementById('cur');
-    var cx = innerWidth / 2, cy = innerHeight / 2, tx2 = cx, ty2 = cy, curRun = false;
-    cur2.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
-    cur2.classList.add('on');   // видно сразу, ещё до первого движения мыши
+    var cx = -100, cy = -100, tx2 = -100, ty2 = -100, curRun = false, curKnown = false;
     function curTick() {
       cx += (tx2 - cx) * 0.22; cy += (ty2 - cy) * 0.22;
       cur2.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
       if (Math.abs(tx2 - cx) > 0.3 || Math.abs(ty2 - cy) > 0.3) requestAnimationFrame(curTick); else curRun = false;
     }
-    document.addEventListener('pointermove', function (e) {
+    function curMove(e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
       tx2 = e.clientX; ty2 = e.clientY;
+      if (!curKnown) { curKnown = true; cx = tx2; cy = ty2; }   // первое появление: сразу под курсором
       cur2.classList.add('on');
       if (!curRun) { curRun = true; requestAnimationFrame(curTick); }
       var t = e.target.closest ? e.target : null;
@@ -345,7 +345,8 @@
         b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1) + 'px');
         b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.2).toFixed(1) + 'px');
       }
-    }, { passive: true });
+    }
+    ['pointermove', 'pointerover', 'pointerdown'].forEach(function (n) { document.addEventListener(n, curMove, { passive: true }); });
     document.addEventListener('pointerout', function (e) {
       var b = e.target.closest ? e.target.closest('.btn') : null;
       if (b && !b.contains(e.relatedTarget)) { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); }
