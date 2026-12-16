@@ -55,6 +55,19 @@
     });
   }
 
+  // на телефоне три телефона должны целиком помещаться по ширине: считаем коэффициенты под размер экрана
+  function fitPhones() {
+    var W = window.innerWidth, H = window.innerHeight, k = 0.2584 * H;
+    function fit(sum, gaps) { return Math.max(0.35, Math.min(1, (W - 28) / (k * sum + gaps))).toFixed(3); }
+    root.style.setProperty('--fit', fit(2.05, 16));
+    root.style.setProperty('--fitc', fit(1.8, 16));
+    root.style.setProperty('--fit2', fit(1.7, 8));
+    root.style.setProperty('--fit2c', fit(1.45, 8));
+  }
+  fitPhones();
+  window.addEventListener('resize', fitPhones);
+  window.addEventListener('orientationchange', fitPhones);
+
   // ===== фон: расходящийся круг =====
   var baseBg = '#f6f3ee', washId = 0;
   function setBg(color) {
