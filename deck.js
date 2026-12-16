@@ -318,6 +318,44 @@
   window.addEventListener('scroll', function () { if (window.scrollX) window.scrollTo(0, window.scrollY); }, { passive: true });
   Array.prototype.forEach.call(document.images, function (im) { im.setAttribute('draggable', 'false'); });
 
+  // курсор-кольцо с подсказкой над телефонами; магнитные кнопки; заголовок вкладки
+  if (window.matchMedia('(pointer: fine)').matches) {
+    var cur2 = document.getElementById('cur'), curL = document.getElementById('curL');
+    var cx = -100, cy = -100, tx2 = -100, ty2 = -100, curRun = false;
+    function curTick() {
+      cx += (tx2 - cx) * 0.22; cy += (ty2 - cy) * 0.22;
+      cur2.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
+      if (Math.abs(tx2 - cx) > 0.3 || Math.abs(ty2 - cy) > 0.3) requestAnimationFrame(curTick); else curRun = false;
+    }
+    document.addEventListener('pointermove', function (e) {
+      tx2 = e.clientX; ty2 = e.clientY;
+      cur2.classList.add('on');
+      if (!curRun) { curRun = true; requestAnimationFrame(curTick); }
+      var t = e.target.closest ? e.target : null;
+      var ph = t && t.closest('.phone');
+      var mode = phones.getAttribute('data-mode');
+      var swappable = ph && ph.getAttribute('data-slot') !== 'c' && (mode === 'peek' || mode === 'hero' || mode === 'foot');
+      var hot = t && t.closest('a, button, .btn, .tabs');
+      cur2.classList.toggle('big', !!(hot || swappable));
+      curL.textContent = swappable ? 'В центр' : '';
+      curL.classList.toggle('on', !!swappable);
+      curL.style.left = e.clientX + 'px'; curL.style.top = e.clientY + 'px';
+      var b = t && t.closest('.btn');
+      if (b) {
+        var r = b.getBoundingClientRect();
+        b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1) + 'px');
+        b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.2).toFixed(1) + 'px');
+      }
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) {
+      var b = e.target.closest ? e.target.closest('.btn') : null;
+      if (b && !b.contains(e.relatedTarget)) { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); }
+      if (!e.relatedTarget) cur2.classList.remove('on');
+    });
+  }
+  var baseTitle = document.title;
+  document.addEventListener('visibilitychange', function () { document.title = document.hidden ? 'Вернитесь, мы ещё не договорили' : baseTitle; });
+
   // ===== интро =====
   var intro = document.getElementById('intro');
   var introN = document.getElementById('introN');

@@ -8,7 +8,7 @@
 <meta property="og:title" content="Telegram-боты и mini app для малого бизнеса">
 <meta property="og:description" content="Три рабочих проекта: предзаказ еды, бронь мест в клубе, магазин цветов.">
 <meta property="og:image" content="img/og.jpg">
-<link rel="stylesheet" href="deck.css?v=10">
+<link rel="stylesheet" href="deck.css?v=11">
 </head>
 <body class="intro">
 
@@ -20,13 +20,14 @@
 </div>
 
 <div class="flip" id="flip" aria-hidden="true"><div class="flip__s"></div><div class="flip__s"></div><div class="flip__s"></div><div class="flip__s"></div><div class="flip__s"></div><div class="flip__s"></div><div class="flip__s"></div><p class="flip__t"><span id="flipT"></span></p></div>
+<div class="cur" id="cur" aria-hidden="true"></div><div class="cur__l" id="curL" aria-hidden="true"></div>
 <div class="wash" id="wash" aria-hidden="true"></div>
 
-<header class="hud" aria-label="Навигация по презентации">
+<header class="hud" aria-label="Навигация по портфолио">
   <a class="hud__name" href="#s1" data-nav="deck">Боты и mini app</a>
   <nav class="tabs" id="tabs" aria-label="Проекты">
     <span class="tabs__t" id="tabsT"></span>
-    <a href="#s1" data-nav="deck" data-tab="deck" aria-current="true">Презентация</a>
+    <a href="#s1" data-nav="deck" data-tab="deck" aria-current="true">Портфолио</a>
     <i class="tabs__d"></i>
     <a href="#krok" data-nav="krok" data-tab="krok">KrokDaMetro</a>
     <a href="#cyber" data-nav="cyber" data-tab="cyber">CyberBounty</a>
@@ -80,7 +81,7 @@
     <div class="sl__in">
       <h1><span class="big rv"><i>Заказы и брони</i></span><em class="rv"><i>внутри Telegram</i></em></h1>
       <p class="lead">Делаю бота, mini app и админку для малого бизнеса. Клиент оформляет всё в два касания, владелец сам меняет цены и меню и сразу видит, что происходит. Без звонков и без очередей.</p>
-      <p class="hint">Листайте вниз, стрелками или свайпом</p>
+      <p class="hint">Листайте колесом, <kbd>↓</kbd> <kbd>↑</kbd> или свайпом</p>
     </div>
   </section>
   <section class="sl sl--krok" id="s2" data-grp="krok" data-gname="KrokDaMetro" data-bg="#211d1b" data-ink="#f3eee6" data-name="KrokDaMetro" data-mode="hero" data-side="C" data-p1="krok-menu" data-p2="krok-sheet" data-p3="krok-number">
@@ -218,6 +219,6 @@
  </div>
 </article>
 
-<script src="deck.js?v=10"></script>
+<script src="deck.js?v=11"></script>
 </body>
 </html>

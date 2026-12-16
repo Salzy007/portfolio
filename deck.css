@@ -385,3 +385,17 @@ img { -webkit-user-drag: none; user-drag: none; }
 *::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 .phone img { image-rendering: auto; transform: translateZ(0); backface-visibility: hidden; }
+
+/* ===== v11: клавиши, курсор-кольцо, магнитные кнопки ===== */
+kbd { display: inline-block; min-width: 1.7em; padding: .05em .4em; border: 1.5px solid currentColor; border-bottom-width: 3px; border-radius: 6px; font: 600 .9em/1.3 var(--font); text-align: center; }
+.btn { transform: translate(var(--mx, 0px), var(--my, 0px)); }
+.btn:hover { transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 2px)); }
+.btn:active, .btn:hover:active { transform: translate(var(--mx, 0px), var(--my, 0px)) scale(.95); }
+.cur, .cur__l { display: none; }
+@media (pointer: fine) {
+  .cur { display: block; position: fixed; left: 0; top: 0; z-index: 200; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid #fff; border-radius: 50%; mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: width .3s var(--out), height .3s var(--out), margin .3s var(--out), opacity .3s, background-color .3s; }
+  .cur.on { opacity: 1; }
+  .cur.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: #fff; }
+  .cur__l { display: block; position: fixed; left: 0; top: 0; z-index: 201; padding: 6px 12px; border-radius: 999px; background: #1c1b1a; color: #f6f3ee; font: 600 13px/1.2 var(--font); pointer-events: none; opacity: 0; transform: translate(26px, 26px) scale(.8); transition: opacity .2s, scale .2s; white-space: nowrap; }
+  .cur__l.on { opacity: 1; }
+}
