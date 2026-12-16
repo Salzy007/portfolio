@@ -399,3 +399,6 @@ kbd { display: inline-block; min-width: 1.7em; padding: .05em .4em; border: 1.5p
   .cur__l { display: block; position: fixed; left: 0; top: 0; z-index: 201; padding: 6px 12px; border-radius: 999px; background: #1c1b1a; color: #f6f3ee; font: 600 13px/1.2 var(--font); pointer-events: none; opacity: 0; transform: translate(26px, 26px) scale(.8); transition: opacity .2s, scale .2s; white-space: nowrap; }
   .cur__l.on { opacity: 1; }
 }
+
+/* кольцо курсора убрано: оставлена только подсказка «В центр» над телефонами */
+.cur { display: none !important; }
