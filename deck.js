@@ -321,7 +321,9 @@
   // курсор-кольцо с подсказкой над телефонами; магнитные кнопки; заголовок вкладки
   if (window.matchMedia('(pointer: fine)').matches) {
     var cur2 = document.getElementById('cur');
-    var cx = -100, cy = -100, tx2 = -100, ty2 = -100, curRun = false;
+    var cx = innerWidth / 2, cy = innerHeight / 2, tx2 = cx, ty2 = cy, curRun = false;
+    cur2.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+    cur2.classList.add('on');   // видно сразу, ещё до первого движения мыши
     function curTick() {
       cx += (tx2 - cx) * 0.22; cy += (ty2 - cy) * 0.22;
       cur2.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
